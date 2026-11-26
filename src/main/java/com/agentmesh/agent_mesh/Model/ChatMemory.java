@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 public class ChatMemory {
@@ -15,6 +16,11 @@ public class ChatMemory {
     private String agentId;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "user_id", nullable = true)
+    @JsonIgnore
+    private User owner;
 
     @OneToMany(mappedBy = "chatMemory", cascade = CascadeType.ALL,
             orphanRemoval = true)
@@ -34,6 +40,7 @@ public class ChatMemory {
         updatedAt = createdAt;
     }
 
+
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
@@ -45,4 +52,11 @@ public class ChatMemory {
         this.updatedAt = updatedAt;
     }
     public List<ChatMsg> getMessages() { return messages; }
+    public User getOwner() {
+        return owner;
+    }
+
+    public void setOwner(User owner) {
+        this.owner = owner;
+    }
 }

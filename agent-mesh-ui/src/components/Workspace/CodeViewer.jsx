@@ -61,7 +61,7 @@ export default function CodeViewer({ activeFile, openFiles, activeFileId, onSele
           <span className="file-meta-chip">{lines.length} lines</span>
           <span className="file-meta-chip">{activeFile.size}</span>
           <button className="copy-code-btn" onClick={handleCopy}>
-            {copied ? <Check size={13} color="#10b981" /> : <Copy size={13} />}
+            {copied ? <Check size={13} color="#22c55e" /> : <Copy size={13} />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>

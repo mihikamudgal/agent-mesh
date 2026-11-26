@@ -1,8 +1,8 @@
-import React from 'react';
 import NewChat from './NewChat';
 import ChatHistory from './ChatHistory';
 import AgentList from './AgentList';
-import { Layers, FolderGit2, Settings, Sparkles, Terminal, Compass } from 'lucide-react';
+import InternsLogo from '../Common/InternsLogo';
+import { FolderGit2, Settings } from 'lucide-react';
 
 export default function Sidebar({
   chats,
@@ -15,7 +15,6 @@ export default function Sidebar({
   onSelectAgent,
   activeView,
   onViewChange,
-  backendStatus,
   onOpenSettings,
   onGoToLanding
 }) {
@@ -23,13 +22,17 @@ export default function Sidebar({
     <aside className="mesh-sidebar">
       {/* Brand Header */}
       <div className="sidebar-brand">
-        <div className="brand-logo" onClick={onGoToLanding} style={{ cursor: 'pointer' }} title="Go to Landing Page">
+        <div
+          className="brand-logo"
+          onClick={onGoToLanding}
+          style={{ cursor: 'pointer' }}
+          title="Back to Landing Page"
+        >
           <div className="brand-hex">
-            <Sparkles size={18} className="brand-sparkle" />
+            <InternsLogo size={22} />
           </div>
           <div className="brand-text">
-            <h2>AGENT MESH</h2>
-            <span className="brand-tag">Autonomous Core</span>
+            <h2>the interns.</h2>
           </div>
         </div>
       </div>
@@ -62,59 +65,24 @@ export default function Sidebar({
 
         {/* WORKSPACE & SETTINGS NAVIGATION */}
         <div className="sidebar-nav-section">
-          {onGoToLanding && (
-            <button
-              className="sidebar-nav-btn"
-              onClick={onGoToLanding}
-              title="Return to Landing Page"
-            >
-              <Compass size={16} color="#c084fc" />
-              <span>Landing Page</span>
-              <span className="badge-count">✦</span>
-            </button>
-          )}
-
           <button
-            className={"sidebar-nav-btn " + (activeView === 'chat' ? 'active' : '')}
-            onClick={() => onViewChange('chat')}
-          >
-            <Layers size={16} />
-            <span>Chat Canvas</span>
-          </button>
-
-          <button
+            type="button"
             className={"sidebar-nav-btn " + (activeView === 'workspace' ? 'active' : '')}
             onClick={() => onViewChange('workspace')}
           >
             <FolderGit2 size={16} />
             <span>Workspace</span>
-            <span className="badge-count">Files & Diff</span>
+            <span className="badge-count">Files &amp; Diff</span>
           </button>
 
           <button
+            type="button"
             className="sidebar-nav-btn"
             onClick={onOpenSettings}
           >
             <Settings size={16} />
             <span>Settings</span>
           </button>
-        </div>
-      </div>
-
-      {/* Bottom Status Card */}
-      <div className="sidebar-footer">
-        <div className="footer-status-card">
-          <div className="status-top">
-            <div className="status-pill">
-              <span className={"pulse-dot " + (backendStatus?.connected ? 'green' : 'purple')} />
-              <span>{backendStatus?.connected ? 'Spring Boot Active' : 'Live Mesh Mode'}</span>
-            </div>
-            <span className="status-port">:8080</span>
-          </div>
-          <div className="status-details">
-            <Terminal size={12} className="status-icon" />
-            <span className="workspace-path">agent-mesh/src/main</span>
-          </div>
         </div>
       </div>
     </aside>

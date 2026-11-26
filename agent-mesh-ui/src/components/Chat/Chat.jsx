@@ -1,6 +1,6 @@
-import React from 'react';
 import MessageList from './MessageList';
-import { SlidersHorizontal, Download, Bot, SplitSquareVertical, Maximize2, ShieldCheck, Sparkles } from 'lucide-react';
+import InternsLogo from '../Common/InternsLogo';
+import { SlidersHorizontal, Download, SplitSquareVertical } from 'lucide-react';
 
 export default function Chat({
   messages,
@@ -17,21 +17,20 @@ export default function Chat({
   onAttachClick,
   backendStatus
 }) {
-  const currentAgent = agents.find(a => a.id === selectedAgentId) || { name: 'Auto Mesh Router', role: 'Autonomous' };
-
   return (
     <div className="chat-view-root">
       {/* Top Navbar Header */}
       <header className="chat-top-navbar">
         <div className="navbar-left">
           <div className="model-selector-chip">
-            <Sparkles size={15} className="model-sparkle" />
+            <InternsLogo size={16} />
             <select
               value={selectedAgentId}
               onChange={(e) => onSelectAgent(e.target.value)}
               className="model-select-clean"
+              aria-label="Select agent"
             >
-              <option value="auto">Agent Mesh Orchestrator (Auto)</option>
+              <option value="auto">the interns. Orchestrator (Auto)</option>
               {agents.map(a => (
                 <option key={a.id} value={a.id}>{a.name} — {a.role}</option>
               ))}
@@ -41,7 +40,7 @@ export default function Chat({
           <div className="mesh-status-indicator">
             <span className={"status-pip " + (backendStatus.connected ? 'active' : 'simulated')} />
             <span className="status-label">
-              {backendStatus.connected ? 'Connected: :8080' : 'Autonomous Mesh (Local)'}
+              {backendStatus.connected ? 'Connected: :8080' : 'the interns. (Local)'}
             </span>
           </div>
         </div>
@@ -49,6 +48,7 @@ export default function Chat({
         <div className="navbar-right">
           <div className="view-mode-toggle" title="Layout Mode">
             <button
+              type="button"
               className={"view-mode-btn " + (viewMode === 'chat' ? 'active' : '')}
               onClick={() => onViewModeChange('chat')}
               title="Chat Only Canvas"
@@ -56,6 +56,7 @@ export default function Chat({
               Chat
             </button>
             <button
+              type="button"
               className={"view-mode-btn " + (viewMode === 'split' ? 'active' : '')}
               onClick={() => onViewModeChange('split')}
               title="Split View (Chat + Workspace)"
@@ -66,16 +67,18 @@ export default function Chat({
           </div>
 
           <button
-            className="navbar-action-btn"
+            type="button"
+            className="btn btn-secondary btn-sm navbar-action-btn"
             onClick={onOpenSettings}
-            title="Mesh & Agent Settings"
+            title="Workspace & Agent Settings"
           >
             <SlidersHorizontal size={15} />
             <span>Configuration</span>
           </button>
 
           <button
-            className="navbar-action-btn"
+            type="button"
+            className="btn btn-secondary btn-sm navbar-action-btn"
             onClick={onExportChat}
             title="Export conversation"
           >

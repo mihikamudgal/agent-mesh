@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import FileTree from './FileTree';
 import CodeViewer from './CodeViewer';
 import DiffViewer from './DiffViewer';
-import { FolderGit2, GitCompare, Code2, Sparkles } from 'lucide-react';
+import InternsLogo from '../Common/InternsLogo';
+import { GitCompare, Code2 } from 'lucide-react';
 
 export default function Workspace({
   files,
@@ -39,6 +40,7 @@ export default function Workspace({
       <div className="workspace-subnav">
         <div className="workspace-tabs-group">
           <button
+            type="button"
             className={"workspace-tab-nav " + (activeTab === 'code' ? 'active' : '')}
             onClick={() => setActiveTab('code')}
           >
@@ -47,6 +49,7 @@ export default function Workspace({
           </button>
 
           <button
+            type="button"
             className={"workspace-tab-nav " + (activeTab === 'diffs' ? 'active' : '')}
             onClick={() => setActiveTab('diffs')}
           >
@@ -57,7 +60,7 @@ export default function Workspace({
         </div>
 
         <div className="workspace-info-badge">
-          <Sparkles size={13} color="#a855f7" />
+          <InternsLogo size={14} />
           <span>Local Path: C:/Users/KIIT/Downloads/agent-mesh/agent-mesh</span>
         </div>
       </div>

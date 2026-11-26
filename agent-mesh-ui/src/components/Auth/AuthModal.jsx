@@ -1,13 +1,12 @@
-
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   X,
-  Sparkles,
   Mail,
   Lock,
   User,
   ArrowRight,
 } from 'lucide-react';
+import InternsLogo from '../Common/InternsLogo';
 import './Auth.css';
 
 const AUTH_URL = 'http://localhost:8080/api/auth';
@@ -84,7 +83,7 @@ export default function AuthModal({
           : data.email.split('@')[0],
         email: data.email,
         role: 'Lead Architect',
-        avatar: '👨‍💻',
+        avatar: 'TI',
       };
 
       onLoginSuccess?.(userProfile);
@@ -106,31 +105,35 @@ export default function AuthModal({
       <div
         className="auth-modal-card"
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
       >
         <button
           type="button"
           className="auth-close-btn"
           onClick={onClose}
           title="Close"
+          aria-label="Close modal"
         >
           <X size={18} />
         </button>
 
         <div className="auth-header">
           <div className="auth-logo-badge">
-            <Sparkles size={20} className="auth-sparkle" />
+            <InternsLogo size={30} />
           </div>
 
-          <h2>
+          <h2 id="auth-modal-title">
             {mode === 'login'
-              ? 'Welcome to Agent Mesh'
-              : 'Join Agent Mesh'}
+              ? 'Welcome back to the interns.'
+              : 'Join the interns.'}
           </h2>
 
           <p>
             {mode === 'login'
-              ? 'Sign in to access your autonomous AI team & workspace.'
-              : 'Create an account to start building with your AI team.'}
+              ? 'Log in to access your AI team and workspace.'
+              : 'Sign up to start working with your AI team.'}
           </p>
         </div>
 
@@ -140,7 +143,7 @@ export default function AuthModal({
             className={`auth-mode-tab ${mode === 'login' ? 'active' : ''}`}
             onClick={() => handleModeChange('login')}
           >
-            Login
+            Log in
           </button>
 
           <button
@@ -148,17 +151,18 @@ export default function AuthModal({
             className={`auth-mode-tab ${mode === 'signup' ? 'active' : ''}`}
             onClick={() => handleModeChange('signup')}
           >
-            Get Started
+            Sign up
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
           {mode === 'signup' && (
             <div className="auth-input-group">
-              <label>Full Name</label>
+              <label htmlFor="auth-name">Full Name</label>
               <div className="auth-input-wrapper">
                 <User size={16} className="auth-field-icon" />
                 <input
+                  id="auth-name"
                   type="text"
                   placeholder="Your name"
                   value={name}
@@ -170,10 +174,11 @@ export default function AuthModal({
           )}
 
           <div className="auth-input-group">
-            <label>Work Email</label>
+            <label htmlFor="auth-email">Work Email</label>
             <div className="auth-input-wrapper">
               <Mail size={16} className="auth-field-icon" />
               <input
+                id="auth-email"
                 type="email"
                 placeholder="you@example.com"
                 value={email}
@@ -186,12 +191,13 @@ export default function AuthModal({
 
           <div className="auth-input-group">
             <div className="auth-label-row">
-              <label>Password</label>
+              <label htmlFor="auth-password">Password</label>
             </div>
 
             <div className="auth-input-wrapper">
               <Lock size={16} className="auth-field-icon" />
               <input
+                id="auth-password"
                 type="password"
                 placeholder="Enter password"
                 value={password}
@@ -226,17 +232,18 @@ export default function AuthModal({
 
           <button
             type="submit"
-            className="auth-submit-btn"
+            className={`btn btn-primary auth-submit-btn ${isLoading ? 'is-loading' : ''}`}
             disabled={isLoading}
           >
+            {isLoading && <span className="btn-spinner" aria-hidden="true" />}
             <span>
               {isLoading
                 ? 'Please wait...'
                 : mode === 'login'
-                  ? 'Login & Enter Workspace'
-                  : 'Create Account & Start'}
+                  ? 'Log in'
+                  : 'Sign up'}
             </span>
-            <ArrowRight size={16} />
+            {!isLoading && <ArrowRight size={16} className="btn-arrow" />}
           </button>
         </form>
       </div>

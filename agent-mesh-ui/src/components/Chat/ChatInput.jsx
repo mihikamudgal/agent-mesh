@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Paperclip, Settings2, SlidersHorizontal, ArrowUp, Mic, Bot } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Paperclip, SlidersHorizontal, ArrowUp, Mic, Bot } from 'lucide-react';
 
 export default function ChatInput({
   onSendMessage,
@@ -45,7 +45,7 @@ export default function ChatInput({
           ref={textareaRef}
           className="prompt-textarea"
           rows={1}
-          placeholder="Ask Agent Mesh anything, assign tasks, or request code..."
+          placeholder="Ask the interns. anything, assign tasks, or request code..."
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -65,13 +65,14 @@ export default function ChatInput({
             </button>
 
             <div className="agent-selector-pill" title="Target Agent">
-              <Bot size={14} style={{ color: currentAgent?.badgeColor || '#a855f7' }} />
+              <Bot size={14} style={{ color: currentAgent?.badgeColor || '#E8743B' }} />
               <select
                 value={selectedAgentId}
                 onChange={(e) => onSelectAgent(e.target.value)}
                 className="agent-select-native"
+                aria-label="Target agent"
               >
-                <option value="auto">Auto-Mesh Router</option>
+                <option value="auto">Auto Router</option>
                 {agents.map(a => (
                   <option key={a.id} value={a.id}>@{a.name} ({a.role})</option>
                 ))}
@@ -82,7 +83,7 @@ export default function ChatInput({
               type="button"
               className="toolbar-pill-btn"
               onClick={onOpenSettings}
-              title="Agent & Mesh Configuration"
+              title="Agent & Workspace Configuration"
             >
               <SlidersHorizontal size={14} />
               <span>Options</span>
@@ -104,7 +105,7 @@ export default function ChatInput({
               className={"send-orb-btn " + (inputVal.trim() && !loading ? 'ready' : '')}
               onClick={handleSubmit}
               disabled={loading || !inputVal.trim()}
-              title="Send to Agent Mesh (Enter)"
+              title="Send to the interns. (Enter)"
             >
               <ArrowUp size={18} strokeWidth={2.5} />
             </button>

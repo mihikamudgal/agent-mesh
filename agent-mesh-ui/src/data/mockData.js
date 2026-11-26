@@ -4,8 +4,8 @@ export const AGENTS = [
     name: "AgentCoder",
     role: "Software Developer",
     status: "online",
-    badgeColor: "#10b981",
-    accentColor: "#10b981",
+    badgeColor: "#E8743B",
+    accentColor: "#E8743B",
     avatar: "💻",
     description: "Handles code creation, debugging, refactoring, and automated test execution with Maven.",
     systemPrompt: "Helpful, practical and concise",
@@ -16,8 +16,8 @@ export const AGENTS = [
     name: "DesignerAgent",
     role: "Software Designer",
     status: "standby",
-    badgeColor: "#a855f7",
-    accentColor: "#a855f7",
+    badgeColor: "#8FA3C7",
+    accentColor: "#8FA3C7",
     avatar: "📐",
     description: "Handles system architecture, database design, API modeling, and schema relationships.",
     systemPrompt: "Creative, structured and detail-oriented",
@@ -28,8 +28,8 @@ export const AGENTS = [
     name: "OpsAgent",
     role: "DevOps Engineer",
     status: "standby",
-    badgeColor: "#38bdf8",
-    accentColor: "#38bdf8",
+    badgeColor: "#EDE6DA",
+    accentColor: "#EDE6DA",
     avatar: "⚙️",
     description: "Handles Docker containerization, deployments, system scripts, and terminal monitoring.",
     systemPrompt: "Reliable, systematic and security-conscious",
@@ -47,7 +47,7 @@ export const INITIAL_CHATS = [
       {
         id: "msg-1",
         sender: "user",
-        text: "Create a secure JWT Login API controller with token generation for Agent Mesh.",
+        text: "Create a secure JWT Login API controller with token generation for the interns.",
         timestamp: "10:14 AM"
       },
       {
@@ -182,7 +182,7 @@ export const INITIAL_CHATS = [
         agentId: "ops-agent",
         agentName: "OpsAgent",
         timestamp: "Oct 1, 4:01 PM",
-        text: "I have prepared the monitoring telemetry endpoints and Docker health checks for the Agent Mesh services.\n\nMetrics exposed:\n- **Active Agent Threads**: 3\n- **Ollama qwen3:4b Latency**: ~320ms avg\n- **PostgreSQL Connection Pool**: 10 active / 2 idle\n- **Recent Tool Executions**: 48 calls in last hour",
+        text: "I have prepared the monitoring telemetry endpoints and Docker health checks for the interns. services.\n\nMetrics exposed:\n- **Active Agent Threads**: 3\n- **Ollama qwen3:4b Latency**: ~320ms avg\n- **PostgreSQL Connection Pool**: 10 active / 2 idle\n- **Recent Tool Executions**: 48 calls in last hour",
         toolActivities: [
           {
             id: "tool-1",
@@ -492,7 +492,7 @@ export const MOCK_DIFFS = [
       { type: "normal", lineOld: 10, lineNew: 10, text: "@RequestMapping(\"/agent\")" },
       { type: "del", lineOld: 11, lineNew: null, text: "- @CrossOrigin" },
       { type: "add", lineOld: null, lineNew: 11, text: "+ @CrossOrigin(origins = \"http://localhost:5173\")" },
-      { type: "add", lineOld: null, lineNew: 12, text: "+ // Auto-routed by Agent Mesh Multi-Agent Core" },
+      { type: "add", lineOld: null, lineNew: 12, text: "+ // Auto-routed by the interns. Orchestrator" },
       { type: "normal", lineOld: 12, lineNew: 13, text: "public class AiAgentController {" },
       { type: "normal", lineOld: 13, lineNew: 14, text: "    private final AiAgentService aiService;" },
       { type: "normal", lineOld: 14, lineNew: 15, text: "    private final AgentIntercomm agentIntercomm;" }

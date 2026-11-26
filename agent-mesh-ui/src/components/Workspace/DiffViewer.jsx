@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { GitPullRequest, Check, RotateCcw, Plus, Minus } from 'lucide-react';
 
 export default function DiffViewer({ diffs, onApplyDiff }) {
@@ -65,11 +65,12 @@ export default function DiffViewer({ diffs, onApplyDiff }) {
             </div>
           ) : (
             <button
-              className="diff-apply-btn"
+              type="button"
+              className="btn btn-primary btn-sm"
               onClick={() => handleApply(currentDiff.id)}
             >
               <Check size={14} />
-              <span>Accept & Commit</span>
+              <span>Accept &amp; Commit</span>
             </button>
           )}
         </div>

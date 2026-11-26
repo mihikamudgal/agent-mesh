@@ -1,8 +1,6 @@
-import React from 'react';
 import LandingNavbar from './LandingNavbar';
 import LandingHero from './LandingHero';
-import LandingValue from './LandingValue';
-import LandingExplain from './LandingExplain';
+import LandingSections from './LandingSections';
 import LandingAgents from './LandingAgents';
 import LandingFooter from './LandingFooter';
 import './Landing.css';
@@ -11,37 +9,47 @@ export default function LandingPage({
   onOpenLogin,
   onOpenSignup,
   onStartBuilding,
-  agents,
   user
 }) {
+  const scrollToTop = () => {
+    const container = document.getElementById('landing-scroll-root');
+    if (container) {
+      container.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <div className="landing-root">
+    <div id="landing-scroll-root" className="landing-root">
+      <div className="landing-atmosphere" aria-hidden="true">
+        <div className="atmosphere-copper" />
+        <div className="atmosphere-silver" />
+      </div>
+
       <LandingNavbar
         onOpenLogin={onOpenLogin}
         onOpenSignup={onOpenSignup}
         onEnterWorkspace={onStartBuilding}
+        onScrollToTop={scrollToTop}
         user={user}
       />
 
       <main className="landing-main-content">
-        <LandingHero
-          onStartBuilding={onStartBuilding}
-          onOpenLogin={onOpenLogin}
-        />
+        <LandingHero onStartBuilding={onStartBuilding} />
 
-        <LandingValue />
+        <LandingSections />
 
-        <LandingExplain />
+        <div className="landing-section-divider" aria-hidden="true" />
 
-        <LandingAgents
-          agents={agents}
-          onSelectAgentForTask={onStartBuilding}
-        />
+        <LandingAgents onSelectAgentForTask={onStartBuilding} />
       </main>
 
       <LandingFooter
-        onStartBuilding={onStartBuilding}
         onOpenLogin={onOpenLogin}
+        onOpenSignup={onOpenSignup}
+        onEnterWorkspace={onStartBuilding}
+        user={user}
       />
     </div>
   );

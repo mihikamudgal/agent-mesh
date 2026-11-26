@@ -81,7 +81,7 @@ export async function checkBackendStatus() {
 }
 
 /**
- * Sends a question to the Agent Mesh backend, or falls back to intelligent local mesh simulation
+ * Sends a question to the backend, or falls back to local simulation
  */
 export async function askAgent(question, preferredAgentId = "software-agent") {
   try {
@@ -213,7 +213,7 @@ function simulateAgentResponse(question, forcedAgentId) {
         "I analyzed your request: **\"" + question + "\"** and designed the database schema model:",
         "",
         "```sql",
-        "-- Schema Design for Agent Mesh Entities",
+        "-- Schema Design for the interns. Entities",
         "CREATE TABLE mesh_agent_task (",
         "    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),",
         "    session_id VARCHAR(64) NOT NULL,",
@@ -329,7 +329,7 @@ function simulateAgentResponse(question, forcedAgentId) {
       "",
       "    public CompletableFuture<String> processAsync(String taskInput) {",
       "        return CompletableFuture.supplyAsync(() -> {",
-      "            // Autonomous execution via Agent Mesh",
+      "            // Autonomous execution via the interns.",
       "            return \"Task successfully executed for: \" + taskInput;",
       "        });",
       "    }",

@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, Server, Cpu, Network, Folder, CheckCircle2, AlertCircle, RefreshCw, Terminal, Sliders } from 'lucide-react';
 import { checkBackendStatus } from '../../services/api';
 
-export default function SettingsModal({ isOpen, onClose, backendStatus, onStatusRefresh }) {
+export default function SettingsModal({ isOpen, onClose, onStatusRefresh }) {
   const [activeTab, setActiveTab] = useState('server');
   const [backendUrl, setBackendUrl] = useState('http://localhost:8080');
   const [ollamaUrl, setOllamaUrl] = useState('http://localhost:11434');
@@ -29,17 +29,23 @@ export default function SettingsModal({ isOpen, onClose, backendStatus, onStatus
 
   return (
     <div className="settings-modal-backdrop" onClick={onClose}>
-      <div className="settings-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="settings-modal-card"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-modal-title"
+      >
         {/* Header */}
         <div className="settings-header">
           <div className="settings-title-group">
             <Sliders size={18} className="settings-icon" />
             <div>
-              <h2>Agent Mesh Configuration</h2>
-              <p>Manage multi-agent orchestration, backend connectivity, and local models</p>
+              <h2 id="settings-modal-title">the interns. Configuration</h2>
+              <p>Manage agent orchestration, backend connectivity, and local models</p>
             </div>
           </div>
-          <button className="settings-close-btn" onClick={onClose} title="Close settings">
+          <button type="button" className="settings-close-btn" onClick={onClose} title="Close settings" aria-label="Close settings">
             <X size={18} />
           </button>
         </div>
@@ -47,6 +53,7 @@ export default function SettingsModal({ isOpen, onClose, backendStatus, onStatus
         {/* Modal Navigation Tabs */}
         <div className="settings-nav-tabs">
           <button
+            type="button"
             className={"settings-tab-btn " + (activeTab === 'server' ? 'active' : '')}
             onClick={() => setActiveTab('server')}
           >
@@ -55,22 +62,25 @@ export default function SettingsModal({ isOpen, onClose, backendStatus, onStatus
           </button>
 
           <button
+            type="button"
             className={"settings-tab-btn " + (activeTab === 'ollama' ? 'active' : '')}
             onClick={() => setActiveTab('ollama')}
           >
             <Cpu size={14} />
-            <span>Ollama & AI Models</span>
+            <span>Ollama &amp; AI Models</span>
           </button>
 
           <button
+            type="button"
             className={"settings-tab-btn " + (activeTab === 'mesh' ? 'active' : '')}
             onClick={() => setActiveTab('mesh')}
           >
             <Network size={14} />
-            <span>Multi-Agent Mesh</span>
+            <span>Agent Team</span>
           </button>
 
           <button
+            type="button"
             className={"settings-tab-btn " + (activeTab === 'workspace' ? 'active' : '')}
             onClick={() => setActiveTab('workspace')}
           >
@@ -93,7 +103,8 @@ export default function SettingsModal({ isOpen, onClose, backendStatus, onStatus
                     className="settings-input"
                   />
                   <button
-                    className="test-ping-btn"
+                    type="button"
+                    className={`btn btn-secondary btn-sm ${pingTesting ? 'is-loading' : ''}`}
                     onClick={handleTestPing}
                     disabled={pingTesting}
                   >
@@ -111,7 +122,7 @@ export default function SettingsModal({ isOpen, onClose, backendStatus, onStatus
                       <CheckCircle2 size={16} />
                       <div>
                         <strong>Connected to Spring Boot!</strong>
-                        <p>AiAgentController & AgentManager endpoints responsive.</p>
+                        <p>AiAgentController &amp; AgentManager endpoints responsive.</p>
                       </div>
                     </>
                   ) : (
@@ -119,7 +130,7 @@ export default function SettingsModal({ isOpen, onClose, backendStatus, onStatus
                       <AlertCircle size={16} />
                       <div>
                         <strong>Spring Boot is currently offline or unreachable ({pingResult.error})</strong>
-                        <p>Agent Mesh UI is running in simulated live mesh mode with interactive agents.</p>
+                        <p>the interns. UI is running in simulated local mode with interactive agents.</p>
                       </div>
                     </>
                   )}
@@ -159,7 +170,7 @@ cd C:\Users\KIIT\Downloads\agent-mesh\agent-mesh
                   onChange={(e) => setSelectedModel(e.target.value)}
                   className="settings-select"
                 >
-                  <option value="qwen3:4b">qwen3:4b (Fast & Efficient, Current Default)</option>
+                  <option value="qwen3:4b">qwen3:4b (Fast &amp; Efficient, Current Default)</option>
                   <option value="llama3.2:3b">llama3.2:3b (Meta LLaMA 3.2)</option>
                   <option value="mistral:latest">mistral:latest (Mistral 7B)</option>
                   <option value="deepseek-r1:1.5b">deepseek-r1:1.5b (Reasoning Model)</option>
@@ -181,7 +192,7 @@ cd C:\Users\KIIT\Downloads\agent-mesh\agent-mesh
             <div className="settings-tab-pane">
               <div className="agent-topology-cards">
                 <div className="topology-card">
-                  <div className="card-agent-badge" style={{ borderColor: '#10b981', color: '#10b981' }}>
+                  <div className="card-agent-badge" style={{ borderColor: '#E8743B', color: '#E8743B' }}>
                     AgentCoder (software-agent)
                   </div>
                   <p><strong>Role:</strong> Software Developer</p>
@@ -190,7 +201,7 @@ cd C:\Users\KIIT\Downloads\agent-mesh\agent-mesh
                 </div>
 
                 <div className="topology-card">
-                  <div className="card-agent-badge" style={{ borderColor: '#a855f7', color: '#a855f7' }}>
+                  <div className="card-agent-badge" style={{ borderColor: '#8FA3C7', color: '#8FA3C7' }}>
                     DesignerAgent (designer-agent)
                   </div>
                   <p><strong>Role:</strong> Software Designer</p>
@@ -199,7 +210,7 @@ cd C:\Users\KIIT\Downloads\agent-mesh\agent-mesh
                 </div>
 
                 <div className="topology-card">
-                  <div className="card-agent-badge" style={{ borderColor: '#38bdf8', color: '#38bdf8' }}>
+                  <div className="card-agent-badge" style={{ borderColor: '#EDE6DA', color: '#EDE6DA' }}>
                     OpsAgent (ops-agent)
                   </div>
                   <p><strong>Role:</strong> DevOps Engineer</p>
@@ -236,10 +247,10 @@ cd C:\Users\KIIT\Downloads\agent-mesh\agent-mesh
 
         {/* Footer */}
         <div className="settings-footer">
-          <button className="settings-secondary-btn" onClick={onClose}>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={onClose}>
             Cancel
           </button>
-          <button className="settings-primary-btn" onClick={onClose}>
+          <button type="button" className="btn btn-primary btn-sm" onClick={onClose}>
             Save Changes
           </button>
         </div>

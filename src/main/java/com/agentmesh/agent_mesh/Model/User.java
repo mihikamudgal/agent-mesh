@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.EmbeddedColumnNaming;
 import java.time.LocalDateTime;
 
+
+
+
 @Entity
 @Table(name= "users")
 public class User {
@@ -57,3 +60,4 @@ public class User {
     }
 
 }
+
